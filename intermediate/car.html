@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Price Prediction</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin:0; padding:0;
+    display:flex; justify-content:center; align-items:center;
+    min-height:100vh;
+    transition: background 0.3s, color 0.3s;
+}
+.container {
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.3);
+    max-width:380px;
+    width:100%;
+    transition: background 0.3s, color 0.3s;
+}
+h2 { text-align:center; margin-bottom:20px; font-size:22px; }
+label { display:block; margin-top:12px; font-weight:600; font-size:14px; }
+input, select {
+    width:100%; padding:8px; margin-top:4px; border-radius:6px; border:1px solid;
+    font-size:14px; transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+input:focus, select:focus { outline:none; }
+button {
+    margin-top:12px; width:100%; padding:10px; font-size:16px; border:none; border-radius:6px; cursor:pointer;
+    transition: background 0.3s, color 0.3s;
+}
+.result { margin-top:12px; font-size:16px; font-weight:700; text-align:center; }
+.toggle-btn { margin-bottom:12px; width:100%; padding:8px; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition: background 0.3s, color 0.3s; }
+.history-btn { margin-bottom:12px; width:100%; padding:8px; border:none; border-radius:6px; cursor:pointer; font-weight:600; transition: background 0.3s, color 0.3s; }
+
+/* Light Theme */
+body.light { background: #f7f9fc; color: #333; }
+body.light .container { background: white; color: #333; box-shadow:0 6px 18px rgba(0,0,0,0.1); }
+body.light input, body.light select { background: #fff; color:#000; border-color: #ddd; }
+body.light button, body.light .toggle-btn, body.light .history-btn { background: #5b9bd5; color:white; }
+body.light button:hover, body.light .toggle-btn:hover, body.light .history-btn:hover { background:#4178c0; }
+body.light .result { color:#2c7a2c; }
+
+/* Dark Theme */
+body.dark { background: #1e1e1e; color: #f1f1f1; }
+body.dark .container { background: #2c2c2c; color:#f1f1f1; box-shadow:0 6px 18px rgba(0,0,0,0.5); }
+body.dark input, body.dark select { background: #3a3a3a; color:#f1f1f1; border-color: #555; }
+body.dark button, body.dark .toggle-btn, body.dark .history-btn { background: #5b9bd5; color:white; }
+body.dark button:hover, body.dark .toggle-btn:hover, body.dark .history-btn:hover { background:#4178c0; }
+body.dark .result { color:#00ff7f; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Car Price Prediction</h2>
+
+  <button type="button" class="toggle-btn" onclick="toggleTheme()">Switch Theme</button>
+  <button type="button" class="history-btn" onclick="window.location.href='/history'">View History</button>
+
+  <form method="POST" action="/">
+    <label for="Car_Name">Car Name</label>
+    <input type="text" id="Car_Name" name="Car_Name" required />
+
+    <label for="Year">Year</label>
+    <input type="number" id="Year" name="Year" min="1990" max="2025" required />
+
+    <label for="Present_Price">Present Price (in lakh)</label>
+    <input type="number" id="Present_Price" name="Present_Price" step="0.01" required />
+
+    <label for="Kms_Driven">Kms Driven</label>
+    <input type="number" id="Kms_Driven" name="Kms_Driven" required />
+
+    <label for="Fuel_Type">Fuel Type</label>
+    <select id="Fuel_Type" name="Fuel_Type" required>
+      <option value="Petrol">Petrol</option>
+      <option value="Diesel">Diesel</option>
+      <option value="CNG">CNG</option>
+    </select>
+
+    <label for="Seller_Type">Seller Type</label>
+    <select id="Seller_Type" name="Seller_Type" required>
+      <option value="Dealer">Dealer</option>
+      <option value="Individual">Individual</option>
+    </select>
+
+    <label for="Transmission">Transmission</label>
+    <select id="Transmission" name="Transmission" required>
+      <option value="Manual">Manual</option>
+      <option value="Automatic">Automatic</option>
+    </select>
+
+    <label for="Owner">Owner</label>
+    <input type="number" id="Owner" name="Owner" min="0" max="3" required />
+
+    <button type="submit">Predict Price</button>
+  </form>
+
+  {% if predicted_price %}
+    <div class="result">Predicted Price: {{ predicted_price }} Lakhs</div>
+  {% endif %}
+</div>
+
+<script>
+function toggleTheme() {
+    if(document.body.classList.contains('light')){
+        document.body.classList.remove('light');
+        document.body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.body.classList.remove('dark');
+        document.body.classList.add('light');
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+// Apply theme on page load
+window.onload = function() {
+    let theme = localStorage.getItem('theme') || 'light';
+    document.body.classList.add(theme);
+};
+</script>
+</body>
+</html>
